@@ -1,0 +1,548 @@
+# LLM API 配置(敏感信息:请勿在公开仓库提交真实密钥,优先通过环境变量 LLM_API_KEY / LLM_API_BASE 提供)
+api_key: ""
+llm_endpoint: ""
+url: ""
+file: ""
+mode: 2
+status: all
+ch: 50
+timeout: 30
+proxy: ""
+cookie: ""
+user_agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+deep_crawl: false
+js_mode: false
+fuzz_mode: 0
+js_find:
+    - \.js(?:\?|$)
+    - \.jsp(?:\?|$)
+    - \.aspx?(?:\?|$)
+    - \.php(?:\?|$)
+url_find:
+    - (?:")((?:[a-zA-Z]{1,10}://|//)[^"/]{1,}\.[a-zA-Z]{2,}[^"\s]*)(?:"|')
+    - (?:")(/[^"^']{1,})(?:"|')
+    - (?:=)("[^"]+")
+    - (?:href=")([^"]*)
+    - (?:action=")([^"]*)
+url_patterns:
+    - /(?:uploads?|uploadfiles?|attachments?|images?|pics?|avatars?|files?)/(?:20\d{4}|20\d{2}/)
+    - \.xlsx?(?:\?|$)
+    - /(?:login|signin|logon|auth/login)(?:\.\w+)?(?:\?|$)
+    - \.json(?:\?|$)
+    - :8088/
+    - /(?:api/search|search/api|search\.do|search\.aspx)
+    - /(?:api/attachment|attachment/api|getAttachment)
+    - /bootstrap[\w.\-]*\.(?:js|css)
+    - /(?:jsonp/|callback=|\.jsonp)
+    - \.(?:zip|rar|tar|gz|7z|bz2)(?:\?|$)
+    - /(?:echarts|ec\.)[\w.\-]*\.js
+    - /(?:echarts|ec\.)[\w.\-]*\.js
+    - /moment[\w.\-]*\.js
+    - \.pptx?(?:\?|$)
+    - /swiper[\w.\-]*\.(?:js|css)
+    - :9000/
+    - /layui[\w.\-]*\.(?:js|css)
+    - /wp-(?:content|includes|admin)/
+    - \.(?:exe|dll|so|bin)(?:\?|$)
+    - /lodash[\w.\-]*\.js
+    - /(?:swagger|api-docs|openapi|swagger-ui)
+    - /(?:sso|cas|oauth|saml|openid)(?:/|\.)
+    - /(?:vue|vuex|vuetify|vue-router)[\w.\-]*\.js
+    - :8999/
+    - \.properties(?:\?|$)
+    - /(?:element[\w.\-]*|eleme)[\w.\-]*\.(?:js|css)
+    - /(?:register|signup|reg)(?:\.\w+)?(?:\?|$)
+    - /(?:react|react-dom|redux)[\w.\-]*\.js
+    - /axios[\w.\-]*\.js
+    - /(?:ruoyi|ry-)[\w.\-]*
+    - '[?&](?:path|file|url|src|include|require)=[^&]+\.\w{2,4}'
+    - /(?:resetpwd|forgot|changepwd|resetpassword)
+    - /spring[\w.\-]*\.js
+    - /tinymce[\w.\-]*\.(?:js|css)
+    - /webuploader[\w.\-]*\.js
+    - /kindeditor[\w.\-]*\.(?:js|css|php|jsp|asp)
+    - \.(?:bak|backup|old|orig|swp|~|save)(?:\?|$)
+    - nginx[\w.\-]*
+    - /druid/(?:index\.html|login\.html)
+    - '[?&](?:upload|file|attachment|avatar|image|img)='
+    - '[?&]xml='
+    - '[?&](?:template|tpl|view|theme)='
+    - /(?:api/userlist|user/list|getUserList|api/member)
+    - /(?:api/download|download/api|file/download|down\.php|download\.aspx)
+    - /(?:api/config|config/api|getconfig|sysconfig)
+    - /druid/(?:index|stat|websession|sql)
+    - /actuator/(?:env|heapdump|mappings|beans|configprops)
+    - /(?:webservice|wsdl|soap|asmx|service\.asmx)
+    - /(?:graphql|graphiql|gql)
+    - /(?:angular|ng-)[\w.\-]*\.js
+    - /thinkphp[\w.\-]*|/ThinkPHP/
+    - /laravel[\w.\-]*\.(?:js|css)
+    - /jeecg[\w.\-]*
+    - /(?:yonyou|yy-|uap|nc/)
+    - /dede/|dedecms
+    - /discuz[\w.\-]*|forum\.php
+    - /phpcms/|phpsso/
+    - /ecshop[\w.\-]*
+    - /e/extend/|empirecms
+    - /tomcat[\w.\-]*|/manager/html
+    - /minio/(?:webrpc|health|login)
+    - /jenkins[\w.\-]*
+    - /ueditor[\w.\-]*\.(?:js|css|php|jsp|asp)
+    - /ckeditor[\w.\-]*\.(?:js|css)
+    - /highcharts[\w.\-]*\.js
+    - /d3[\w.\-]*\.js
+    - :8080/
+    - :8888/
+    - :8443/
+    - :7777/
+    - \.ya?ml(?:\?|$)
+    - \.env(?:\?|$)
+    - \.(?:cfg|conf|config)(?:\?|$)
+    - \.pdf(?:\?|$)
+    - \.(?:war|jar|ear)(?:\?|$)
+    - /\.git/
+    - /\.svn/
+    - /\.DS_Store
+    - /WEB-INF/
+    - /META-INF/
+    - /phpinfo\.php|/\?=phpinfo
+    - /(?:debug|test|dev)/(?:index|login|\.php)
+    - /(?:trace|track|logview)
+    - /(?:temp|tmp|cache)/(?:20\d{4}|\.php)
+    - \.html(?:\?|#|;|$)
+    - \.js(?:\?|#|;|$)
+    - \.htm(?:\?|#|;|$)
+    - \.shtml(?:\?|#|;|$)
+    - '[?&]id='
+    - /jquery[\w.\-]*\.js
+    - '[?&]wx_fmt='
+    - \:8098/
+    - \.php(?:\?|#|;|$)
+    - nginx[\w.\-]*
+    - '[?&]v='
+    - \.asp(?:\?|#|;|$)
+    - \.cn(?:\?|#|;|$)
+    - '[?&]t='
+    - '[?&]app='
+    - /system/resource
+    - \:8587/
+    - '[?&]ac='
+    - '[?&]page='
+    - \.jsp(?:\?|#|;|$)
+    - '[?&]pid='
+    - '[?&]from='
+    - \.action(?:\?|#|;|$)
+    - \.com(?:\?|#|;|$)
+    - \.aspx(?:\?|#|;|$)
+    - '[?&]region='
+    - \.doc(?:\?|#|;|$)
+    - \.rar(?:\?|#|;|$)
+    - '[?&]so_id='
+    - '[?&]su_id='
+    - \:8060/
+    - '[?&]url='
+    - \.docx(?:\?|#|;|$)
+    - '[?&]type='
+    - '[?&]via='
+    - /tzgg/sjtzgg
+    - '[?&]c='
+    - /kjjhxm/xmxx
+    - /yaowen/liebiao
+    - /curriculum/detail
+    - /portal/v2
+    - /kjxw/zwdt
+    - '[?&]groups_id='
+    - '[?&]type_id='
+    - /news/info
+    - '[?&]resmode='
+    - '[?&]op_usm='
+    - '[?&]qlt='
+    - '[?&]mod='
+    - '[?&]a='
+    - '[?&]callback='
+    - '[?&]fit='
+    - /downloads/community
+    - /wp-(content|includes|admin)/
+    - /cscse/gjhz15
+    - '[?&]do='
+    - \.jhtml(?:\?|#|;|$)
+    - /swiper[\w.\-]*\.(js|css)
+    - /gdywdt/zwzt
+    - \.xlsx(?:\?|#|;|$)
+    - '[?&]articleid='
+    - /cn/iphone
+    - /expert/1
+    - /xwdt/gzdt
+    - \.json(?:\?|#|;|$)
+    - /gmrb/html
+    - /is/image
+    - '[?&]wid='
+    - /postmeta/i
+    - '[?&]hei='
+    - '[?&]q='
+    - '[?&]site='
+    - \.jpg(?:\?|#|;|$)
+    - \.do(?:\?|#|;|$)
+    - /2026\-07/29
+    - /ywtb\-portal/official
+    - /2026\-07/30
+    - '[?&]dpl='
+    - https?://[^/\s]*baidu\.com
+    - '[?&]wbtreeid='
+    - '[?&]tid='
+    - '[?&]val='
+    - '[?&]service='
+    - /discuz[\w.\-]*|forum\.php
+    - '[?&]func='
+    - https?://[^/\s]*cnki\.net
+    - \:9000/
+    - https?://[^/\s]*people\.com\.cn
+    - /bootstrap[\w.\-]*\.(js|css)
+    - '[?&]menu_id='
+    - \:90/
+    - \:8080/
+    - '[?&]goto='
+    - '[?&]linkid='
+    - '[?&]post='
+    - /jsonp/post
+    - '[?&]utm_source='
+    - \.swf(?:\?|#|;|$)
+    - '[?&]wxfrom='
+    - \:8093/
+    - '[?&]tp='
+    - '[?&]urltype='
+    - https?://[^/\s]*qq\.com
+    - '[?&]code='
+    - '[?&]lv2code='
+    - https?://[^/\s]*gd\.gov\.cn
+    - '[?&]wx_lazy='
+    - '[?&]typeid='
+    - \:9999/
+    - https?://[^/\s]*news\.cn
+    - \.net(?:\?|#|;|$)
+    - \:48181/
+    - \.webp(?:\?|#|;|$)
+    - '[?&]r='
+    - /api/search
+    - /(vue|vuex|vuetify|vue-router)[\w.\-]*\.js
+    - /layui[\w.\-]*\.(js|css)
+    - \:8088/
+    - \.xls(?:\?|#|;|$)
+    - \.md(?:\?|#|;|$)
+    - /moment[\w.\-]*\.js
+    - /(echarts|ec\.)[\w.\-]*\.js
+    - https?://[^/\s]*gmw\.cn
+    - \.0(?:\?|#|;|$)
+    - /api/attachment
+    - \.svg(?:\?|#|;|$)
+    - \.woff2(?:\?|#|;|$)
+    - \.rst(?:\?|#|;|$)
+    - \:8991/
+    - /api/v2
+    - \.ashx(?:\?|#|;|$)
+    - /jsonp/ywtb
+    - https?://[^/\s]*sh\.gov\.cn
+    - https?://[^/\s]*microsoft\.com
+    - \.org(?:\?|#|;|$)
+    - https?://[^/\s]*gz\.gov\.cn
+    - https?://[^/\s]*163\.com
+    - https?://[^/\s]*shanxi\.gov\.cn
+    - \:28882/
+    - \:22088/
+    - https?://[^/\s]*zj\.gov\.cn
+    - https?://[^/\s]*hlj\.gov\.cn
+    - \:8081/
+    - https?://[^/\s]*mof\.gov\.cn
+    - https?://[^/\s]*chinanews\.com\.cn
+    - /ajax/libs
+    - /api/video
+    - https?://[^/\s]*sysu\.edu\.cn
+    - https?://[^/\s]*people\.cn
+    - https?://[^/\s]*moa\.gov\.cn
+    - https?://[^/\s]*dg\.gov\.cn
+    - /wow[\w.\-]*\.js
+    - https?://[^/\s]*gdpnc\.edu\.cn
+    - https?://[^/\s]*chaoxing\.com
+    - https?://[^/\s]*chinaz\.com
+    - \:8091/
+    - https?://[^/\s]*mnr\.gov\.cn
+    - https?://[^/\s]*tj\.gov\.cn
+    - https?://[^/\s]*nmgjjjc\.gov\.cn
+    - https?://[^/\s]*12388\.gov\.cn
+    - /(element[\w.\-]*|eleme)[\w.\-]*\.(js|css)
+    - https?://[^/\s]*gansu\.gov\.cn
+    - https?://[^/\s]*scnu\.edu\.cn
+    - https?://[^/\s]*hunan\.gov\.cn
+    - https?://[^/\s]*xinjiang\.gov\.cn
+    - https?://[^/\s]*court\.gov\.cn
+    - https?://[^/\s]*gdupt\.edu\.cn
+    - \:8666/
+    - https?://[^/\s]*zhuhai\.gov\.cn
+    - https?://[^/\s]*aliyun\.com
+    - /service/zhaopinfront
+    - \:8087/
+    - https?://[^/\s]*sz\.gov\.cn
+    - /api/js
+    - https?://[^/\s]*chsi\.com\.cn
+    - https?://[^/\s]*263\.net
+    - https?://[^/\s]*xinhuanet\.com
+    - https?://[^/\s]*gdou\.edu\.cn
+    - https?://[^/\s]*agri\.cn
+    - /jsonp/cat
+    - https?://[^/\s]*huizhou\.gov\.cn
+    - https?://[^/\s]*wenming\.cn
+    - https?://[^/\s]*ah\.gov\.cn
+    - /axios[\w.\-]*\.js
+    - https?://[^/\s]*maoming\.gov\.cn
+    - https?://[^/\s]*gzucm\.edu\.cn
+    - https?://[^/\s]*shantou\.gov\.cn
+    - https?://[^/\s]*foshan\.gov\.cn
+    - https?://[^/\s]*gzptc\.edu\.cn
+    - https?://[^/\s]*12371\.cn
+    - /lodash[\w.\-]*\.js
+    - /(swagger|api-docs|openapi)
+    - /jsonp/site
+    - /(react|react-dom|redux)[\w.\-]*\.js
+    - /api/getmedialist
+    - /api/delstreamproxy
+    - /api/addstreamproxy
+    - \:26000/
+    - /api/udf
+    - /api/captcha
+    - /api/pc
+    - /ueditor[\w.\-]*\.(js|css|php|jsp|asp)
+    - /(ws|websocket|socket\.io)[\w.\-]*\.js
+    - \:10090/
+    - /api/gettop
+    - \:8999/
+    - /api/system
+    - /(angular|ng-)[\w.\-]*\.js
+    - /api/v1
+    - /ajax/phoneverifyindb
+    - /api/auth
+    - /select2[\w.\-]*\.(js|css)
+    - /api/validate
+    - /api/services
+    - /ajax/validatecode
+    - /api/company
+    - /api/ec
+    - /api/oauth
+    - /api/zeyuanhome
+    - /tinymce[\w.\-]*\.(js|css)
+    - /highcharts[\w.\-]*\.js
+    - /kindeditor[\w.\-]*\.(js|css|php|jsp|asp)
+    - /(ruoyi|ry-)[\w.\-]*
+    - /api/material
+    - /webuploader[\w.\-]*\.js
+    - /three[\w.\-]*\.js
+    - (?i)api[_-]?key[\s:=]+[\x27\x22]?[0-9a-zA-Z\-]{20,}
+    - (?i)bearer\s+[0-9a-zA-Z\-_\.=]{20,}
+    - '-----BEGIN\s+(?:RSA\s+)?PRIVATE\s+KEY-----'
+    - '-----BEGIN\s+OPENSSH\s+PRIVATE\s+KEY-----'
+    - (?i)(?:oss-|s3\.|cos\.|obs\.)[a-z0-9\-]+\.(?:aliyuncs|amazonaws|myqcloud|huaweicloud)\.com
+    - (?i)(?:webhook|callback|notify)[\s:=]+[\x27\x22]?https?://[^\s\x27\x22]+
+    - /\.git/
+    - /\.svn/
+    - /\.DS_Store
+    - /WEB-INF/
+    - \.(?:bak|backup|old|orig|swp|~|save)(?:\?|#|$)
+    - \.sql(?:\?|#|$)
+    - \.(?:zip|rar|tar|gz|7z)(?:\?|#|$)
+    - phpinfo\.php|/\?=phpinfo
+    - /(?:debug|test|dev)/(?:index|login)
+    - /(?:uploads?|uploadfiles?|attachments?)/(?:20\d{4}|20\d{2}/)
+    - /(?:api/upload|upload/api|file/upload|uploadfile|upload\.(?:php|jsp|asp))
+    - /(?:api/download|download/api|file/download|down\.(?:php|aspx))
+    - '[?&](?:url|redirect|target|link|goto|return|next|referer)=https?://'
+    - '[?&](?:cmd|exec|command|shell|run|do)='
+    - '[?&](?:path|file|include|require|page)=[^&]*\.\w{2,4}'
+    - /\.env(?:\?|#|$)
+    - /(?:config|setting|setup)\.(?:php|xml|json|yml|ini)
+info_find:
+    aliyun_ak:
+        - LTAI[0-9A-Za-z]{16,20}
+    api_key:
+        - (?i)(?:api[_-]?key|apikey)[\s:=]+[\x27\x22]?[0-9a-zA-Z\-]{20,}
+    aws_key:
+        - (?i)(?:access[_-]?key[_-]?id|AKIA[0-9A-Z]{16})
+        - (?i)access[_-]?key[_-]?id[\s:=]+[\x27\x22]?[0-9A-Z]{16,}
+    bankcard:
+        - \b[1-9]\d{15,18}\b
+    bearer:
+        - (?i)bearer\s+[0-9a-zA-Z\-_\.=]{20,}
+    config_leak:
+        - (?i)(?:webhook|callback|notify)[\s:=]+[\x27\x22]?https?://[^\s\x27\x22]+
+        - (?i)(?:cdn[_-]?key|domain[_-]?key)[\s:=]+[\x27\x22]?[0-9a-zA-Z]{16,}
+    crypto_key:
+        - '-----BEGIN\s+(?:RSA\s+)?PRIVATE\s+KEY-----'
+        - '-----BEGIN\s+OPENSSH\s+PRIVATE\s+KEY-----'
+        - (?i)(?:aes[_-]?key|encrypt[_-]?key)[\s:=]+[\x27\x22]?[0-9a-zA-Z+/=]{16,}
+        - '-----BEGIN\s+(?:RSA\s+)?PUBLIC\s+KEY-----'
+        - (?i)(?:token|auth|key|secret|sign|signature)[\s:=]+[\x27\x22]?[A-Za-z0-9+/=]{40,}
+    db_conn:
+        - (?i)(?:jdbc|mysql|postgresql|mongodb|redis|sqlserver)://[^\s\x27\x22]+
+        - (?i)jdbc:[a-z]+://[^\s\x27\x22]+
+        - (?i)mongodb(?:\+srv)?://[^\s\x27\x22]+
+        - (?i)redis://[^\s\x27\x22]+
+    email:
+        - \b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b
+        - '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}'
+    feishu_webhook:
+        - https://open\.feishu\.cn/open-apis/bot/v2/hook/[a-z0-9\-]+
+    hash:
+        - \b[a-f0-9]{32}\b
+        - \b[a-f0-9]{40}\b
+    huawei_ak:
+        - '[A-Z0-9]{20}\.[A-Z0-9]{20}'
+    idcard:
+        - \b[1-9]\d{5}(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[\dXx]\b
+        - '[1-9]\d{5}(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[\dXx]'
+    internal_ip:
+        - \b(?:10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])|192\.168)\.\d{1,3}\.\d{1,3}\b
+    jwt:
+        - (?i)eyJ[a-zA-Z0-9\-_]+\.eyJ[a-zA-Z0-9\-_]+\.[a-zA-Z0-9\-_]+
+    kafka_conn:
+        - kafka://[^\s"']{6,}
+    ldap_addr:
+        - ldaps?://[^\s"']{6,}
+    mongo_conn:
+        - mongodb(?:\+srv)?://[^\s"']{6,}
+    oss:
+        - (?i)(?:oss-|s3\.|cos\.|obs\.)[a-z0-9\-]+\.(?:aliyuncs|amazonaws|myqcloud|huaweicloud)\.com
+        - (?i)(?:bucket|bucketname)[\s:=]+[\x27\x22]?[a-z0-9\-]{3,}
+    other:
+        - /(?:static|assets|resources|public)/(?:js|css|img|font|libs)/
+        - '[?&]id=\d+'
+        - '[?&]page=\d+'
+        - '[?&](?:pid|cid|catid|typeid|articleid)=\d+'
+        - '[?&](?:cmd|exec|command|shell|run|do)='
+        - '[?&](?:url|redirect|target|link|goto|return|next|referer)=https?://'
+        - '[?&]callback=\w+'
+        - /(?:api/upload|upload/api|file/upload|uploadfile|upload\.php)
+        - \.xml(?:\?|$)
+        - \.sql(?:\?|$)
+    password:
+        - (?i)(?:password|passwd|pwd)[\s:=]+[\x27\x22][^\x27\x22\s]{6,}
+    phone:
+        - \b1[3-9]\d{9}\b
+        - 1[3-9]\d{9}
+    qiniu_ak:
+        - '[A-Za-z0-9\-_]{40,50}:[\w+/=]{40,50}'
+    rabbitmq_conn:
+        - amqps?://[^\s"']{6,}
+    redis_conn:
+        - redis://[^\s"']{6,}
+    secret_key:
+        - (?i)(?:secret[_-]?(?:access[_-]?)?key|SK[^a-z])[\s:=]+[\x27\x22]?[0-9a-zA-Z/+]{30,}
+        - (?i)(?:app[_-]?secret|appsecret)[\s:=]+[\x27\x22]?[0-9a-zA-Z]{16,}
+        - (?i)secret[_-]?(?:access[_-]?)?key[\s:=]+[\x27\x22]?[0-9a-zA-Z/+]{30,}
+        - (?i)app[_-]?secret[\s:=]+[\x27\x22]?[0-9a-zA-Z]{16,}
+    ssh_key:
+        - '-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----'
+    ssl_cert:
+        - '-----BEGIN CERTIFICATE-----'
+    tencent_ak:
+        - AKID[0-9A-Za-z]{13,32}
+    token:
+        - /(?:gettoken|refreshtoken|accesstoken|api/token)
+    vpn_addr:
+        - (?:vpn|openvpn|wireguard)\.(?:[a-z0-9\-]+\.)+[a-z]{2,}
+    webhook_url:
+        - https://oapi\.dingtalk\.com/robot/send\?access_token=[a-z0-9]+
+    wecom_webhook:
+        - https://qyapi\.weixin\.qq\.com/cgi-bin/webhook/send\?key=[a-z0-9\-]+
+dangerous_routes:
+    - /(?:config|setting|setup)(?:/|\.|\?|$)
+    - /(?:manage|manager|Management)(?:/|\.)
+    - /(?:console|dashboard)(?:/|\.)
+    - /(?:console|wls-wsat)
+    - /(?:admin|Admin)(?:/|\.|\?|$)
+    - /(?:system|sys)(?:/login|/index|\.do|\.jsp)
+    - /wp-admin/
+    - /dede/(?:login|index)\.php
+    - /admin\.php
+    - /(?:manager|host-manager)/html
+    - /phpmyadmin/
+    - /system(?:/|\.|\?|#|$)
+    - /login(?:/|\.|\?|#|$)
+    - /auth(?:/|\.|\?|#|$)
+    - /cms(?:/|\.|\?|#|$)
+    - /config(?:/|\.|\?|#|$)
+    - /sso(?:/|\.|\?|#|$)
+    - /register(?:/|\.|\?|#|$)
+    - /oauth(?:/|\.|\?|#|$)
+    - /manage(?:/|\.|\?|#|$)
+    - /admin(?:/|\.|\?|#|$)
+    - /signin(?:/|\.|\?|#|$)
+    - /setting(?:/|\.|\?|#|$)
+    - /control(?:/|\.|\?|#|$)
+    - /logout(?:/|\.|\?|#|$)
+    - /token(?:/|\.|\?|#|$)
+    - /password(?:/|\.|\?|#|$)
+    - /dashboard(?:/|\.|\?|#|$)
+    - /signup(?:/|\.|\?|#|$)
+    - /panel(?:/|\.|\?|#|$)
+    - /console(?:/|\.|\?|#|$)
+js_fuzz_dict:
+    - login.js
+    - app.js
+    - main.js
+    - config.js
+    - admin.js
+    - info.js
+    - open.js
+    - user.js
+    - input.js
+    - list.js
+    - upload.js
+    - api.js
+    - index.js
+    - common.js
+    - vendor.js
+    - dashboard.js
+    - setting.js
+    - profile.js
+    - register.js
+    - forgot.js
+    - reset.js
+    - search.js
+    - download.js
+    - export.js
+    - backup.js
+    - debug.js
+    - test.js
+    - dev.js
+    - staging.js
+    - router.js
+    - store.js
+    - utils.js
+    - helper.js
+    - service.js
+    - request.js
+    - http.js
+    - ajax.js
+    - fetch.js
+    - websocket.js
+    - sw.js
+    - workbox.js
+    - firebase.js
+    - sdk.js
+    - bundle.js
+domain_blacklist:
+    - google.com
+    - facebook.com
+    - twitter.com
+    - googletagmanager.com
+    - gstatic.com
+    - cdnjs.cloudflare.com
+    - unpkg.com
+    - jsdelivr.net
+    - googlesyndication.com
+    - doubleclick.net
+    - baidustatic.com
+    - bdstatic.com
+    - alicdn.com
+    - cloudfront.net
+    - fastly.net
+    - cdn.jsdelivr.net
+domain_whitelist: ""
